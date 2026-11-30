@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import HowItWorks from '../components/HowItWorks.astro';
-import { business, telHref, mailHref } from '../data/business';
+import { business, telHref, mailHref, waHref } from '../data/business';
 import { regions, regionUrl } from '../data/locations';
 ---
 <Base
@@ -33,7 +33,7 @@ import { regions, regionUrl } from '../data/locations';
       <p>London is our primary area. We also cover <a href={regionUrl('surrey')}>Surrey</a>, <a href={regionUrl('sussex')}>Sussex</a> and <a href={regionUrl('kent')}>Kent</a>. See <a href="/areas-covered/">all areas covered</a>.</p>
 
       <h2>Contact</h2>
-      <p>Phone and WhatsApp: <a href={telHref}>{business.phoneDisplay}</a><br />Email: <a href={mailHref}>{business.email}</a></p>
+      <p>Phone: <a href={telHref}>{business.phoneDisplay}</a><br />WhatsApp Business: <a href={waHref()} target="_blank" rel="noopener">{business.whatsappDisplay}</a><br />Email: <a href={mailHref}>{business.email}</a></p>
     </div>
   </section>
   <section class="section alt"><div class="container"><HowItWorks /></div></section>

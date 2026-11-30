@@ -1,0 +1,26 @@
+# Netlify deployment (alternative: Cloudflare Pages – see docs/seo-implementation-report.md)
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Primary host is the bare domain; www and the netlify.app host 301 to it.
+[[redirects]]
+  from = "https://www.emergency24hourlocksmiths.co.uk/*"
+  to = "https://emergency24hourlocksmiths.co.uk/:splat"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

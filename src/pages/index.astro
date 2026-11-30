@@ -16,7 +16,7 @@ const faqs = [
   { q: 'Which areas do you cover?', a: 'London is our primary area, and we also cover Surrey, Sussex and Kent. See our areas covered page, or call with your postcode to check.' },
   { q: 'What locksmith services do you provide?', a: 'Emergency lockouts, lock changes, lock repairs, uPVC door lock repairs, anti-snap and British Standard lock upgrades, burglary repairs, and locksmith services for landlords and businesses.' },
   { q: 'How much will it cost?', a: 'The price depends on the time, location, lock type and whether a new lock is needed. Ask for the full price – including call-out, labour and parts – before work starts.' },
-  { q: 'Can I send photos of my lock?', a: 'Yes. Send photos of the door, lock and key on WhatsApp to 020 8798 2063 – it helps identify the lock and the right parts.' },
+  { q: 'Can I send photos of my lock?', a: 'Yes. Send photos of the door, lock and key to our WhatsApp Business number, 020 8798 2063 – it helps identify the lock and the right parts.' },
   { q: 'Do you work for businesses and landlords?', a: 'Yes. We help shops, offices, managing agents, landlords and letting agents as well as homeowners and tenants.' },
 ];
 ---
@@ -28,19 +28,18 @@ const faqs = [
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <h1>24 Hour Emergency Locksmiths in London, Surrey, Sussex &amp; Kent</h1>
-        <p class="lead">Locked out, lost your keys, or a lock that won’t work? Emergency 24 Hour Locksmiths helps homeowners, tenants, landlords and businesses get back in and get secure – day or night.</p>
-        <ul class="hero-points">
-          <li><Icon name="check" size={20} /> Open 24 hours, 7 days a week</li>
-          <li><Icon name="check" size={20} /> Lockouts, lock changes, uPVC lock repairs &amp; burglary repairs</li>
-          <li><Icon name="check" size={20} /> Homes, rental properties and business premises</li>
-          <li><Icon name="check" size={20} /> Ask for your full price before any work starts</li>
-        </ul>
-        <a class="phone-big" href={telHref} data-loc="hero"><Icon name="phone" size={30} /> {business.phoneDisplay}</a>
-        <div class="btn-row" style="margin-top:18px">
-          <a class="btn btn-call" href={telHref} data-loc="hero">Call now</a>
-          <a class="btn btn-wa" href={waHref()} data-loc="hero" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp</a>
+        <span class="pill"><span class="signal-dot" aria-hidden="true"></span>Locksmiths on call 24 hours a day</span>
+        <h1>Locked out? <span class="accent">24 hour emergency locksmiths in London &amp; the South East.</span></h1>
+        <p class="lead">Emergency 24 Hour Locksmiths helps homeowners, tenants, landlords and businesses across London, Surrey, Sussex and Kent – lockouts, lock changes, uPVC door lock repairs and burglary repairs, day or night.</p>
+        <div class="btn-row" style="margin-top:26px;align-items:center">
+          <a class="btn btn-call" href={telHref} data-loc="hero" style="font-size:1.25rem;padding:.9em 1.4em"><Icon name="phone" size={24} /> Call {business.phoneDisplay}</a>
+          <a class="btn btn-wa" href={waHref()} data-loc="hero" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp {business.whatsappDisplay}</a>
         </div>
+        <dl class="stats">
+          <div><dt>24/7</dt><dd>Incl. weekends &amp; holidays</dd></div>
+          <div><dt>4</dt><dd>London, Surrey, Sussex &amp; Kent</dd></div>
+          <div><dt>Price</dt><dd>Agreed before work starts</dd></div>
+        </dl>
       </div>
       <QuoteForm compact heading="Request a callback" id="hero-quote" />
     </div>
@@ -72,7 +71,23 @@ const faqs = [
   </section>
 
   <section class="section">
-    <div class="container"><HowItWorks /></div>
+    <div class="container grid grid-2" style="align-items:start">
+      <div>
+        <h2>Emergency 24 Hour Locksmiths at a glance</h2>
+        <dl class="facts">
+          <dt>Business</dt><dd>Emergency 24 Hour Locksmiths – mobile locksmith service</dd>
+          <dt>Services</dt><dd>Emergency lockouts, lock changes, lock repairs, uPVC door locks, anti-snap &amp; British Standard lock upgrades, burglary repairs, commercial and landlord locksmith work</dd>
+          <dt>Areas</dt><dd>London (primary area), Surrey, Sussex and Kent</dd>
+          <dt>Customers</dt><dd>Homeowners, tenants, landlords, letting agents and businesses</dd>
+          <dt>Hours</dt><dd>24 hours a day, 7 days a week</dd>
+          <dt>Phone</dt><dd><a href={telHref} data-loc="facts">{business.phoneDisplay}</a></dd>
+          <dt>WhatsApp Business</dt><dd><a href={waHref()} data-loc="facts" target="_blank" rel="noopener">{business.whatsappDisplay}</a></dd>
+          <dt>Email</dt><dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+          <dt>Pricing</dt><dd>Quoted per job – ask for the full price before work starts</dd>
+        </dl>
+      </div>
+      <HowItWorks />
+    </div>
   </section>
 
   <section class="section alt">

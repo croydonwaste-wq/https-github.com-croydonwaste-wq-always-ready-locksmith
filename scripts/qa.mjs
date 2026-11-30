@@ -1,7 +1,7 @@
 // Automated SEO + link QA over dist/. Exits non-zero on failures.
 import fs from 'node:fs';
 import path from 'node:path';
-const SITE = 'https://www.emergency24hourlocksmiths.co.uk';
+const SITE = 'https://emergency24hourlocksmiths.co.uk';
 const files = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })('dist');
 const fails = [], warns = [];
@@ -31,7 +31,7 @@ for (const f of files) {
       const p = h.split('#')[0];
       if (!/\.(svg|png|xml|txt|css|js)$/.test(p) && !routes.has(p)) fails.push(`${route}: broken link ${h}`);
     }
-    if (h.startsWith('tel:') && h !== 'tel:+442087982063') fails.push(`${route}: bad tel ${h}`);
+    if (h.startsWith('tel:') && h !== 'tel:+442087982063' && h !== 'tel:999') fails.push(`${route}: bad tel ${h}`);
     if (h.startsWith('https://wa.me/') && !h.startsWith('https://wa.me/442087982063')) fails.push(`${route}: bad whatsapp ${h}`);
   }
   if (/£\s?\d/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')) && !route.startsWith('/guides/locksmith-cost')) warns.push(`${route}: contains a £ price`);

@@ -1,7 +1,7 @@
 // Reads the built site (dist/) and writes the launch deliverables into docs/.
 import fs from 'node:fs';
 import path from 'node:path';
-const SITE = 'https://www.emergency24hourlocksmiths.co.uk';
+const SITE = 'https://emergency24hourlocksmiths.co.uk';
 const dist = 'dist', out = 'docs';
 const man = JSON.parse(fs.readFileSync(path.join(dist, 'seo-manifest.json'), 'utf8'));
 fs.rmSync(path.join(dist, 'seo-manifest.json'));
@@ -26,10 +26,7 @@ fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'complete-indexable-urls.txt'), indexable.map((r) => r.url).sort().join('\n') + '\n');
 const prio = [...indexable].sort((a, b) => a.priority - b.priority || a.path.localeCompare(b.path));
 fs.writeFileSync(path.join(out, 'priority-indexing-urls.txt'), prio.map((r) => r.url).join('\n') + '\n');
-fs.writeFileSync(path.join(out, 'seo-metadata-register.csv'),
-  ['URL,Page type,Primary keyword,Secondary keywords,Target town/region,H1,Meta title,Meta description,Canonical URL,Indexability,Implementation status']
-    .concat(prio.map((r) => [r.url, r.type, r.primary, r.secondary.join('; '), r.town, r.h1, r.title, r.desc, r.canonical, r.robots.includes('noindex') ? 'noindex' : 'index', 'Built – awaiting production deploy'].map(csv).join(',')))
-    .join('\n') + '\n');
+// (seo-metadata-register.csv is written below with before/after columns)
 
 const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
 const mrows = ['Service,Location,Region,Commercial priority,Coverage confirmation,Proposed URL,Implemented URL,Page status,Verification status'];
@@ -47,4 +44,41 @@ for (const s of man.services) {
 }
 for (const u of man.unconfirmed) mrows.push([u.name, 'All', 'All', stars(u.priority), 'Not confirmed', '', '', 'Not built – service not confirmed', 'Requires owner confirmation'].map(csv).join(','));
 fs.writeFileSync(path.join(out, 'service-location-matrix.csv'), mrows.join('\n') + '\n');
+
+// ── Prompt A deliverables ─────────────────────────────────────────────
+// Baseline = the only page on the pre-existing Lovable project (unpublished, inspected 30 Nov 2026).
+const BASELINE = {
+  '/': {
+    h1: "Locked out? We're on our way.",
+    title: 'Emergency 24 Hour Locksmiths — Open 24/7',
+    desc: 'Locked out of your home, car or business? Licensed locksmiths on call 24 hours a day, typically on site in 30 minutes.',
+  },
+};
+const isNew = (p) => !BASELINE[p];
+fs.writeFileSync(path.join(out, 'newly-created-pages.txt'), prio.filter((r) => isNew(r.path)).map((r) => r.url).join('\n') + '\n');
+fs.writeFileSync(path.join(out, 'substantially-updated-pages.txt'), prio.filter((r) => !isNew(r.path)).map((r) => r.url).join('\n') + '\n');
+fs.writeFileSync(path.join(out, 'seo-metadata-register.csv'),
+  ['Final URL,Page type,Target service,Target town,Primary keyword,Secondary keywords,Previous H1,Updated H1,Previous meta title,Updated meta title,Previous meta description,Updated meta description,Canonical URL,Indexability,Implementation status,Verification status']
+    .concat(prio.map((r) => {
+      const b = BASELINE[r.path] || { h1: '(new page)', title: '(new page)', desc: '(new page)' };
+      const svc = r.path.startsWith('/services/') ? r.primary : '';
+      return [r.url, r.type, svc, r.town, r.primary, r.secondary.join('; '), b.h1, r.h1, b.title, r.title, b.desc, r.desc, r.canonical, r.robots.includes('noindex') ? 'noindex' : 'index',
+        'Implemented in repo – awaiting production deploy', 'Preview-verified (build + automated QA); not production-verified'].map(csv).join(',');
+    }))
+    .join('\n') + '\n');
+fs.writeFileSync(path.join(out, 'sitemap-change-comparison.csv'),
+  ['Previous URL,Final URL,Previous sitemap inclusion,Final sitemap inclusion,Existing or new page,Modification status,Indexing priority,Verification status']
+    .concat(prio.map((r, i) => [isNew(r.path) ? '' : r.url, r.url, 'No (previous site had no sitemap and was unpublished)', 'Yes', isNew(r.path) ? 'New' : 'Existing', isNew(r.path) ? 'Created' : 'Substantially updated', i + 1, 'Preview-verified'].map(csv).join(',')))
+    .join('\n') + '\n');
+
+// Keyword research register (no verified volumes available – see report)
+const kw = [];
+const add = (k, cluster, intent, svc, loc, url, prioStars, source) => kw.push([k, cluster, intent, svc, loc, '', url, 'Not available (no keyword-volume tool access)', prioStars, source, '2026-11-30', 'Targeted in title/H1/body of assigned URL'].map(csv).join(','));
+for (const r of prio) {
+  if (!r.primary) continue;
+  const stars = '★'.repeat(Math.max(1, Math.min(5, Math.round(6 - r.priority)))) ;
+  add(r.primary, r.primary, r.type === 'Guide' ? 'Informational' : r.type.includes('Town') || r.type.includes('Regional') ? 'Local / transactional' : 'Transactional', r.path.startsWith('/services/') ? r.primary : 'All', r.town || 'All', r.url, stars, 'Live SERP + directory review (Checkatrade, Which?, MLA)');
+  for (const s2 of r.secondary) add(s2, r.primary, /cost|price|how much/.test(s2) ? 'Pricing' : /near me|london|surrey|sussex|kent|croydon/.test(s2) ? 'Local' : 'Transactional', r.path.startsWith('/services/') ? r.primary : 'All', r.town || 'All', r.url, stars, 'Competitor pages + SERP review');
+}
+fs.writeFileSync(path.join(out, 'keyword-research-register.csv'), ['Keyword,Keyword cluster,Search intent,Target service,Target location,Existing ranking page,Proposed target page,Verified search volume,Commercial priority,Research source,Research date,Recommended implementation'].concat(kw).join('\n') + '\n');
 console.log(`registers: ${indexable.length} indexable URLs written to docs/`);

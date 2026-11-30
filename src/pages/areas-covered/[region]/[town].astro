@@ -34,7 +34,7 @@ const faqs = [
     <p class="lead">Emergency lockouts, lock changes, lock repairs and security upgrades in {t.name} and nearby areas ({t.postcodes.join(', ')}).</p>
     <div class="btn-row">
       <a class="btn btn-call" href={telHref} data-loc="page-head"><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
-      <a class="btn btn-wa" href={waHref(`Hello, I need a locksmith in ${t.name}.`)} data-loc="page-head" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp</a>
+      <a class="btn btn-wa" href={waHref(`Hello, I need a locksmith in ${t.name}.`)} data-loc="page-head" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp {business.whatsappDisplay}</a>
     </div>
   </Fragment>
 

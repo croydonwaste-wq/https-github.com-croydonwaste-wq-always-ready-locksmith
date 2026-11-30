@@ -6,4 +6,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.emergency24hourlocksmiths.co.uk/sitemap-index.xml
+Sitemap: https://emergency24hourlocksmiths.co.uk/sitemap-index.xml

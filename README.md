@@ -1,6 +1,6 @@
 # Emergency 24 Hour Locksmiths – website
 
-Static, SEO-focused website for **www.emergency24hourlocksmiths.co.uk**, built with [Astro](https://astro.build).
+Static, SEO-focused website for **https://emergency24hourlocksmiths.co.uk** (bare domain is primary; www 301-redirects to it). Styled to match the original Lovable design, built with [Astro](https://astro.build).
 
 ## Commands
 
@@ -24,21 +24,26 @@ npm run preview   # serve dist/ locally
 
 Setting `published: false` on a service or town removes it from the pages, navigation, schema and sitemap.
 
-## Enquiry form
+## Enquiry form (Resend)
 
-Set `PUBLIC_FORM_ENDPOINT` (see `.env.example`) to a form backend that accepts JSON POSTs. Without it, the form hands the enquiry to WhatsApp or email, pre-filled.
+The form posts to `/api/quote`, a Netlify Function (`netlify/functions/quote.mts`) that emails the enquiry through Resend. It sends the team notification with photo attachments, a confirmation to the customer, and an alert if that confirmation fails.
+
+Set `RESEND_API_KEY` and `RESEND_FROM` in Netlify's environment variables. `TEAM_INBOX` and `TEAM_BCC` are optional; see `.env.example`.
+
+Run `npm test` for the function tests. The dropdown options and follow-up questions live in `src/data/enquiry.ts`.
 
 ## Deployment
 
-Any static host will work. Use `npm run build` as the build command and `dist` as the output folder. Then:
+Any static host will work. `netlify.toml` is ready for Netlify. For Cloudflare Pages, use build command `npm run build` and output folder `dist`, then add a redirect rule from www to the bare domain. Remove the domain from the Lovable project before moving DNS.
 
 - Force HTTPS.
-- Redirect the apex domain to `www`.
+- Redirect `www` to the bare domain.
 - Keep the trailing slash on URLs.
 
 ## Docs
 
-- `docs/research-and-build-report.md`: the research, architecture, testing, launch checklist and roadmap.
+- `docs/seo-implementation-report.md`: the audit and implementation report (start here).
+- `docs/research-and-build-report.md`: the original research, architecture, testing, launch checklist and roadmap.
 - `docs/complete-indexable-urls.txt` and `docs/priority-indexing-urls.txt`: the URL lists.
 - `docs/seo-metadata-register.csv`: page metadata.
 - `docs/service-location-matrix.csv`: service × location coverage.
