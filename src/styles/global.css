@@ -243,3 +243,8 @@ table.compare th { background: var(--secondary); }
 .grid > *, .with-aside > *, .hero-grid > * { min-width: 0; }
 a[href^="mailto:"], .facts dd { overflow-wrap: anywhere; }
 a.btn[href^="mailto:"] { white-space: normal; }
+[hidden] { display: none !important; }
+.consent-field label[aria-invalid="true"] { color: oklch(0.8 0.15 27); }
+.field input[type="file"] { padding: 10px; }
+.wa-label { font-weight: 400; opacity: .9; }
+.grid > .btn { white-space: normal; text-align: left; }

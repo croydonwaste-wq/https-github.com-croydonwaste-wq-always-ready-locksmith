@@ -19,7 +19,7 @@ import { business, telHref, mailHref, waHref } from '../data/business';
         <h2>Get in touch</h2>
         <div class="grid" style="gap:14px">
           <a class="btn btn-call" href={telHref} data-loc="contact" style="justify-content:flex-start"><Icon name="phone" /> Call {business.phoneDisplay}{business.open24x7 ? ' – 24 hours' : ''}</a>
-          <a class="btn btn-wa" href={waHref()} data-loc="contact" target="_blank" rel="noopener" style="justify-content:flex-start"><Icon name="whatsapp" /> WhatsApp {business.phoneDisplay}</a>
+          <a class="btn btn-wa" href={waHref()} data-loc="contact" target="_blank" rel="noopener" style="justify-content:flex-start"><Icon name="whatsapp" /> WhatsApp Business {business.whatsappDisplay}</a>
           <a class="btn btn-outline" href={mailHref} data-loc="contact" style="justify-content:flex-start"><Icon name="mail" /> {business.email}</a>
         </div>
         <h2 style="margin-top:32px">What to tell us</h2>
@@ -27,7 +27,7 @@ import { business, telHref, mailHref, waHref } from '../data/business';
           <li>Your postcode and full address</li>
           <li>Door type – uPVC, composite, timber or aluminium</li>
           <li>What has happened – locked out, key snapped, lock jammed, break-in, or a planned lock change</li>
-          <li>Photos of the door, lock and key if you can (WhatsApp is easiest)</li>
+          <li>Photos of the door, lock and key if you can – send them on WhatsApp or attach them to the form</li>
         </ul>
         <h2>Areas covered</h2>
         <p>London, Surrey, Sussex and Kent. <a href="/areas-covered/">See all areas</a>.</p>

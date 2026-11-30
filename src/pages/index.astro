@@ -16,7 +16,7 @@ const faqs = [
   { q: 'Which areas do you cover?', a: 'London is our primary area, and we also cover Surrey, Sussex and Kent. See our areas covered page, or call with your postcode to check.' },
   { q: 'What locksmith services do you provide?', a: 'Emergency lockouts, lock changes, lock repairs, uPVC door lock repairs, anti-snap and British Standard lock upgrades, burglary repairs, and locksmith services for landlords and businesses.' },
   { q: 'How much will it cost?', a: 'The price depends on the time, location, lock type and whether a new lock is needed. Ask for the full price – including call-out, labour and parts – before work starts.' },
-  { q: 'Can I send photos of my lock?', a: 'Yes. Send photos of the door, lock and key on WhatsApp to 020 8798 2063 – it helps identify the lock and the right parts.' },
+  { q: 'Can I send photos of my lock?', a: 'Yes. Send photos of the door, lock and key to our WhatsApp Business number, 020 8798 2063 – it helps identify the lock and the right parts.' },
   { q: 'Do you work for businesses and landlords?', a: 'Yes. We help shops, offices, managing agents, landlords and letting agents as well as homeowners and tenants.' },
 ];
 ---
@@ -33,7 +33,7 @@ const faqs = [
         <p class="lead">Emergency 24 Hour Locksmiths helps homeowners, tenants, landlords and businesses across London, Surrey, Sussex and Kent – lockouts, lock changes, uPVC door lock repairs and burglary repairs, day or night.</p>
         <div class="btn-row" style="margin-top:26px;align-items:center">
           <a class="btn btn-call" href={telHref} data-loc="hero" style="font-size:1.25rem;padding:.9em 1.4em"><Icon name="phone" size={24} /> Call {business.phoneDisplay}</a>
-          <a class="btn btn-wa" href={waHref()} data-loc="hero" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp</a>
+          <a class="btn btn-wa" href={waHref()} data-loc="hero" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp {business.whatsappDisplay}</a>
         </div>
         <dl class="stats">
           <div><dt>24/7</dt><dd>Incl. weekends &amp; holidays</dd></div>
@@ -80,7 +80,8 @@ const faqs = [
           <dt>Areas</dt><dd>London (primary area), Surrey, Sussex and Kent</dd>
           <dt>Customers</dt><dd>Homeowners, tenants, landlords, letting agents and businesses</dd>
           <dt>Hours</dt><dd>24 hours a day, 7 days a week</dd>
-          <dt>Phone &amp; WhatsApp</dt><dd><a href={telHref} data-loc="facts">{business.phoneDisplay}</a></dd>
+          <dt>Phone</dt><dd><a href={telHref} data-loc="facts">{business.phoneDisplay}</a></dd>
+          <dt>WhatsApp Business</dt><dd><a href={waHref()} data-loc="facts" target="_blank" rel="noopener">{business.whatsappDisplay}</a></dd>
           <dt>Email</dt><dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
           <dt>Pricing</dt><dd>Quoted per job – ask for the full price before work starts</dd>
         </dl>

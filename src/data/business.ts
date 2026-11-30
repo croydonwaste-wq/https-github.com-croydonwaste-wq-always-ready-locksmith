@@ -3,8 +3,8 @@
  * Every page, schema block and CTA reads from here so details stay consistent.
  *
  * VERIFICATION STATUS (see docs/research-and-build-report.md):
- *  - name, domain, phone, WhatsApp, email: CONFIRMED (supplied by owner)
- *  - 24/7 availability: implied by the trading name — REQUIRES OWNER CONFIRMATION
+ *  - name, domain, phone, WhatsApp Business, email, 24/7 hours, services and towns:
+ *    CONFIRMED by the owner (30 Nov 2026)
  *  - address: NOT SUPPLIED — site is built as a service-area business (no address shown)
  *  - accreditations / insurance / years trading / reviews: NOT SUPPLIED — none are claimed
  */
@@ -15,7 +15,8 @@ export const business = {
   url: 'https://emergency24hourlocksmiths.co.uk', // primary host (www 301-redirects here)
   phoneDisplay: '020 8798 2063',
   phoneE164: '+442087982063',
-  whatsappNumber: '442087982063', // wa.me format; WhatsApp Business must be active on this landline
+  whatsappNumber: '442087982063', // wa.me format – confirmed WhatsApp Business number
+  whatsappDisplay: '020 8798 2063',
   email: 'hello@emergency24hourlocksmiths.co.uk',
   open24x7: true,
   primaryArea: 'London',

@@ -24,9 +24,13 @@ npm run preview   # serve dist/ locally
 
 Setting `published: false` on a service or town removes it from the pages, navigation, schema and sitemap.
 
-## Enquiry form
+## Enquiry form (Resend)
 
-Set `PUBLIC_FORM_ENDPOINT` (see `.env.example`) to a form backend that accepts JSON POSTs. Without it, the form hands the enquiry to WhatsApp or email, pre-filled.
+The form posts to `/api/quote`, a Netlify Function (`netlify/functions/quote.mts`) that emails the enquiry through Resend. It sends the team notification with photo attachments, a confirmation to the customer, and an alert if that confirmation fails.
+
+Set `RESEND_API_KEY` and `RESEND_FROM` in Netlify's environment variables. `TEAM_INBOX` and `TEAM_BCC` are optional; see `.env.example`.
+
+Run `npm test` for the function tests. The dropdown options and follow-up questions live in `src/data/enquiry.ts`.
 
 ## Deployment
 

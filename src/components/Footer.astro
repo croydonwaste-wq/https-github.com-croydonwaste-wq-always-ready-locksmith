@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
         <p style="margin-top:14px">{business.description}</p>
         <ul>
           <li><a href={telHref} data-loc="footer">Tel: {business.phoneDisplay}</a></li>
-          <li><a href={waHref()} data-loc="footer" target="_blank" rel="noopener">WhatsApp: {business.phoneDisplay}</a></li>
+          <li><a href={waHref()} data-loc="footer" target="_blank" rel="noopener">WhatsApp Business: {business.whatsappDisplay}</a></li>
           <li><a href={mailHref} data-loc="footer">{business.email}</a></li>
           {business.open24x7 && <li>Open 24 hours, 7 days a week</li>}
         </ul>

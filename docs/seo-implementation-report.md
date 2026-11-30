@@ -2,6 +2,83 @@
 
 Emergency 24 Hour Locksmiths. Prepared 30 November 2026.
 
+## Update, round 3 (30 Nov 2026): owner confirmations, WhatsApp Business, Resend form
+
+**Confirmed by the owner:**
+- the 24/7 hours, the 8 services and the 18 towns;
+- the phone number and email;
+- **020 8798 2063 is a WhatsApp Business number**.
+
+The "requires confirmation" notes elsewhere in these docs are now settled, apart from the legal entity name, which is still needed for the privacy policy and terms.
+
+**WhatsApp Business is now labelled and shown wherever it appears:**
+- the homepage hero and "at a glance" block, as its own "WhatsApp Business" row;
+- service and town page headers, and the CTA bands ("WhatsApp 020 8798 2063");
+- the footer, contact page and about page ("WhatsApp Business: 020 8798 2063");
+- the FAQ answers about sending photos;
+- the sticky mobile bar, where the full label is read out to screen readers.
+
+All of these use one setting, `business.whatsappDisplay`.
+
+### Quote form → Resend
+
+This follows the pattern used on the owner's other sites (`send-quote-email`): a team notification with optional BCC, a confirmation to the customer, an alert to the team if the confirmation fails, an idempotency key and one retry.
+
+**Server: `netlify/functions/quote.mts`, at `POST /api/quote`**
+- Validates name, UK phone, UK postcode, service, optional email and consent.
+- Spam protection: honeypot field, a minimum time on the form, an origin check, a rate limit (5 per 10 minutes per IP, per function instance), and a limit on links in the message.
+- Photos are sent to Resend as **attachments**, up to 3 images and 4 MB in total.
+- Email templates are in `netlify/lib/quote-email.mts`:
+  - The team email is HTML plus plain text, with Call and WhatsApp buttons and an urgent banner when the customer says they need help now.
+  - It includes a separate notice if someone vulnerable may be inside.
+  - All customer text is HTML-escaped.
+
+**Detailed dropdown (`src/data/enquiry.ts`):** 47 options in 9 groups:
+- emergency;
+- lock change;
+- uPVC and composite doors;
+- lock repair;
+- security upgrades;
+- after a break-in;
+- commercial;
+- landlords;
+- other.
+
+On service pages, the matching group is listed first.
+
+**Follow-up questions that appear only when relevant:**
+- locked out right now, plus whether anyone vulnerable is inside. If "yes", the form shows a 999 safety notice;
+- what happened to the keys;
+- lock type;
+- number of doors and number of properties or sites;
+- the insurer's lock requirement;
+- the police crime reference.
+
+**Always asked:** urgency, best time to attend, property type, who the customer is (owner, tenant, landlord and so on), door type, street address, details, photos, email, preferred contact method, and how they found the site.
+
+**Captured automatically:** the page URL and H1, the page's service and town, and a first-touch lead source (Google, other search engine, AI assistant, social, referral, UTM, gclid). No cookies are used. It is held in sessionStorage only.
+
+Photos are shrunk in the browser to a maximum of 1600px as JPEG before upload.
+
+**Tests**
+- `npm test` runs 8 unit tests: a valid send, BCC and reply-to, the urgent subject, HTML escaping, attachments, 400 responses with the field list, honeypot and too-fast submissions, a foreign origin, no email meaning no confirmation, a team failure retried then a 502, a failed confirmation triggering the alert, and missing config giving a 503. **All pass.**
+- A browser test (Playwright, iPhone 13) ran against the built site, with `/api/quote` routed to the real function and a mocked Resend. It covered the conditional fields, the safety notice, validation, a photo upload (sent as a 37 KB attachment), the success message, and the full team email content and lead attribution. **Passed.**
+- **Not yet tested:** delivery through real Resend, which needs your API key and a verified sender domain.
+
+### Setting up Resend (owner)
+
+1. In Resend, verify the domain `emergency24hourlocksmiths.co.uk` (add the DNS records it gives you). Alternatively, reuse a sender domain you have already verified.
+2. In Netlify, go to Site configuration → Environment variables and set:
+   - `RESEND_API_KEY`
+   - `RESEND_FROM`, e.g. `quotes@emergency24hourlocksmiths.co.uk`
+   - optionally `TEAM_INBOX` (default `hello@emergency24hourlocksmiths.co.uk`)
+   - optionally `TEAM_BCC`
+3. Redeploy, then submit one real test enquiry with a photo, and check that the team email, the customer confirmation and the attachment all arrive.
+
+The form needs Netlify Functions. If you host on Cloudflare Pages instead, the function needs a small port to a Pages Function.
+
+---
+
 ## Status key
 
 | Label | Meaning |

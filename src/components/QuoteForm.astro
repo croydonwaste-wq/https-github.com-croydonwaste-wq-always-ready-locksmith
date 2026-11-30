@@ -1,15 +1,38 @@
 ---
-import { publishedServices } from '../data/services';
 import { business, telHref } from '../data/business';
+import {
+  enquiryGroups, propertyTypes, customerRoles, doorTypes, lockTypes, keySituations, urgencies,
+  timeWindows, doorCounts, insuranceOptions, contactMethods, sources, conditional,
+} from '../data/enquiry';
 interface Props { service?: string; town?: string; heading?: string; compact?: boolean; id?: string }
 const { service = '', town = '', heading = 'Request a callback or quote', compact = false, id = 'quote' } = Astro.props;
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/quote';
 const f = (n: string) => `${id}-${n}`;
+// Show the group matching the current service page first.
+const groups = [...enquiryGroups].sort((a, b) => (a.cat === service ? -1 : b.cat === service ? 1 : 0));
+const show = (key: string) => conditional[key].join(' ');
 ---
 <div class="form-card" id={id}>
   <h2 class="h3">{heading}</h2>
-  <p style="font-size:.95rem;color:var(--muted)">Locked out or urgent? <a href={telHref} data-loc="form">Call {business.phoneDisplay}</a> – it is the fastest way to reach us.</p>
-  <form class="quote-form" novalidate data-endpoint={endpoint} data-town={town}>
+  <p style="font-size:.95rem;color:var(--muted)">Locked out or urgent? <a href={telHref} data-loc="form">Call {business.phoneDisplay}</a> – it’s the fastest way to reach us, 24/7.</p>
+  <form class="quote-form" novalidate data-endpoint={endpoint} data-town={town} data-page-service={service} data-form-id={compact ? 'callback-compact' : 'quote-full'}>
+    <div class="field">
+      <label for={f('service')}>What do you need help with?</label>
+      <select id={f('service')} name="service" required>
+        <option value="">Choose the closest match…</option>
+        {groups.map((g) => (
+          <optgroup label={g.label}>
+            {g.options.map((o) => <option value={o} data-cat={g.cat}>{o}</option>)}
+          </optgroup>
+        ))}
+      </select>
+      <div class="err">Please choose what you need.</div>
+    </div>
+
+    <div class="cond safety-note note" data-show="lockout-yes" hidden style="margin-bottom:14px">
+      <strong>Is a child or vulnerable person locked inside, or is something left on (like a cooker)?</strong> If there is any risk to life, call <a href="tel:999">999</a> now. Then call us on <a href={telHref}>{business.phoneDisplay}</a>.
+    </div>
+
     <div class="field">
       <label for={f('name')}>Your name</label>
       <input id={f('name')} name="name" autocomplete="name" required maxlength="80" />
@@ -27,122 +50,280 @@ const f = (n: string) => `${id}-${n}`;
         <div class="err">Please enter a full UK postcode.</div>
       </div>
     </div>
-    <div class="field">
-      <label for={f('service')}>What do you need?</label>
-      <select id={f('service')} name="service" required>
-        <option value="">Choose a service…</option>
-        {publishedServices.map((s) => <option value={s.name} selected={s.slug === service}>{s.name}</option>)}
-        <option value="Other / not sure">Other / not sure</option>
-      </select>
-      <div class="err">Please choose a service.</div>
-    </div>
+
     {!compact && (
       <>
         <div class="row-2">
           <div class="field">
-            <label for={f('urgency')}>How urgent?</label>
-            <select id={f('urgency')} name="urgency">
-              <option>Emergency – now</option>
-              <option>Today</option>
-              <option>In the next few days</option>
-              <option>Flexible / planning ahead</option>
+            <label for={f('urgency')}>How urgent is it?</label>
+            <select id={f('urgency')} name="urgency"><option value="">Please choose</option>{urgencies.map((o) => <option>{o}</option>)}</select>
+          </div>
+          <div class="field">
+            <label for={f('time')}>Best time for us to attend</label>
+            <select id={f('time')} name="time_window">{timeWindows.map((o) => <option>{o}</option>)}</select>
+          </div>
+        </div>
+
+        <div class="row-2 cond" data-cats={show('lockout')} hidden>
+          <div class="field">
+            <label for={f('locked')}>Are you locked out right now?</label>
+            <select id={f('locked')} name="locked_out" data-role="locked">
+              <option value="">Please choose</option><option>Yes – locked out now</option><option>No</option>
             </select>
           </div>
           <div class="field">
-            <label for={f('customer')}>Property type</label>
-            <select id={f('customer')} name="customer">
-              <option>Home / flat</option>
-              <option>Rental property (landlord / agent)</option>
-              <option>Business premises</option>
+            <label for={f('vuln')}>Anyone vulnerable or at risk inside?</label>
+            <select id={f('vuln')} name="vulnerable" data-role="vuln">
+              <option value="">Please choose</option><option>No</option><option>Yes – child / vulnerable person / pet / appliance left on</option>
             </select>
           </div>
         </div>
+
+        <div class="field cond" data-cats={show('keys')} hidden>
+          <label for={f('keys')}>What’s happened to the keys?</label>
+          <select id={f('keys')} name="keys"><option value="">Please choose</option>{keySituations.map((o) => <option>{o}</option>)}</select>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for={f('property')}>Property type</label>
+            <select id={f('property')} name="property"><option value="">Please choose</option>{propertyTypes.map((o) => <option>{o}</option>)}</select>
+          </div>
+          <div class="field">
+            <label for={f('role')}>You are the…</label>
+            <select id={f('role')} name="role"><option value="">Please choose</option>{customerRoles.map((o) => <option>{o}</option>)}</select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for={f('door')}>Door type</label>
+            <select id={f('door')} name="door">{doorTypes.map((o) => <option>{o}</option>)}</select>
+          </div>
+          <div class="field cond" data-cats={show('lock')} hidden>
+            <label for={f('lock')}>Lock type</label>
+            <select id={f('lock')} name="lock">{lockTypes.map((o) => <option>{o}</option>)}</select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field cond" data-cats={show('doors')} hidden>
+            <label for={f('doors')}>How many doors?</label>
+            <select id={f('doors')} name="doors">{doorCounts.map((o) => <option>{o}</option>)}</select>
+          </div>
+          <div class="field cond" data-cats={show('sites')} hidden>
+            <label for={f('sites')}>How many properties / sites?</label>
+            <select id={f('sites')} name="sites">{doorCounts.map((o) => <option>{o}</option>)}</select>
+          </div>
+        </div>
+
+        <div class="field cond" data-cats={show('insurance')} hidden>
+          <label for={f('ins')}>Does your insurer require a particular lock?</label>
+          <select id={f('ins')} name="insurance">{insuranceOptions.map((o) => <option>{o}</option>)}</select>
+        </div>
+        <div class="field cond" data-cats={show('crime')} hidden>
+          <label for={f('crime')}>Police crime reference <span class="hint">(if you have one)</span></label>
+          <input id={f('crime')} name="crime_ref" maxlength="40" />
+        </div>
+
         <div class="field">
-          <label for={f('door')}>Door type <span class="hint">(if known)</span></label>
-          <select id={f('door')} name="door">
-            <option>Not sure</option>
-            <option>uPVC</option>
-            <option>Composite</option>
-            <option>Timber / wooden</option>
-            <option>Aluminium / shopfront</option>
-          </select>
+          <label for={f('address')}>Street address <span class="hint">(optional – helps us find you)</span></label>
+          <input id={f('address')} name="address" autocomplete="street-address" maxlength="160" />
         </div>
         <div class="field">
-          <label for={f('details')}>Details <span class="hint">(optional)</span></label>
-          <textarea id={f('details')} name="details" maxlength="1000" placeholder="e.g. Key snapped in the front door lock, uPVC door"></textarea>
+          <label for={f('details')}>Anything else we should know? <span class="hint">(optional)</span></label>
+          <textarea id={f('details')} name="details" maxlength="2000" placeholder="e.g. Back door uPVC, handle went floppy last night, key turns but door won’t lock"></textarea>
+        </div>
+        <div class="field">
+          <label for={f('photos')}>Photos of the door, lock or key <span class="hint">(optional, up to 3)</span></label>
+          <input id={f('photos')} name="photos" type="file" accept="image/*" multiple data-role="photos" />
+          <div class="hint" data-role="photo-status" aria-live="polite"></div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for={f('email')}>Email <span class="hint">(optional – for a confirmation)</span></label>
+            <input id={f('email')} name="email" type="email" autocomplete="email" maxlength="254" data-check="email" />
+            <div class="err">Please enter a valid email or leave it blank.</div>
+          </div>
+          <div class="field">
+            <label for={f('contact')}>How should we contact you?</label>
+            <select id={f('contact')} name="contact_method">{contactMethods.map((o) => <option>{o}</option>)}</select>
+          </div>
+        </div>
+        <div class="field">
+          <label for={f('source')}>How did you find us? <span class="hint">(optional)</span></label>
+          <select id={f('source')} name="source"><option value="">Please choose</option>{sources.map((o) => <option>{o}</option>)}</select>
         </div>
       </>
     )}
+
+    <div class="field consent-field">
+      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem">
+        <input type="checkbox" name="consent" value="true" required style="width:22px;height:22px;min-height:0;margin-top:2px;flex:none" />
+        <span>I agree to Emergency 24 Hour Locksmiths using these details to respond to my enquiry, as described in the <a href="/privacy-policy/">privacy policy</a>.</span>
+      </label>
+      <div class="err">Please tick to confirm.</div>
+    </div>
+
     <div class="hp" aria-hidden="true">
       <label for={f('website')}>Leave this field empty</label>
       <input id={f('website')} name="website" tabindex="-1" autocomplete="off" />
     </div>
+    <input type="hidden" name="category" />
     <button class="btn btn-call" type="submit" style="width:100%">Send enquiry</button>
-    <p class="consent">We use your details only to respond to this enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
     <div class="form-msg" role="status" aria-live="polite"></div>
   </form>
 </div>
+
 <script>
   import { business } from '../data/business';
-  const WA = business.whatsappNumber;
-  const EMAIL = business.email;
+  const TEL = `tel:${business.phoneE164}`;
+  const PHONE = business.phoneDisplay;
+  const WA = `https://wa.me/${business.whatsappNumber}`;
+
+  // First-touch lead attribution (no personal data; sessionStorage only, wrapped for private modes).
+  function leadInfo() {
+    try {
+      let s = sessionStorage.getItem('e24_lead');
+      if (!s) {
+        const p = new URLSearchParams(location.search);
+        const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'msclkid']
+          .filter((k) => p.get(k)).map((k) => `${k}=${p.get(k)}`).join('&');
+        const ref = document.referrer ? new URL(document.referrer).hostname : '';
+        let channel = 'Direct';
+        if (p.get('gclid') || /cpc|ppc|paid/i.test(p.get('utm_medium') || '')) channel = 'Paid search';
+        else if (p.get('utm_source')) channel = `Campaign: ${p.get('utm_source')}`;
+        else if (/google\./.test(ref)) channel = 'Google (organic or Maps)';
+        else if (/bing\.|duckduckgo|yahoo/.test(ref)) channel = 'Other search engine';
+        else if (/chatgpt|openai|perplexity|gemini|copilot|claude/.test(ref)) channel = `AI assistant (${ref})`;
+        else if (/facebook|instagram|t\.co|twitter|linkedin|tiktok/.test(ref)) channel = 'Social';
+        else if (ref && ref !== location.hostname) channel = `Referral (${ref})`;
+        s = JSON.stringify({ channel, landing: location.pathname, params: utm });
+        sessionStorage.setItem('e24_lead', s);
+      }
+      return JSON.parse(s);
+    } catch { return { channel: '', landing: '', params: '' }; }
+  }
+  const lead = leadInfo();
+
+  // Downscale photos in the browser so uploads are small and fast on mobile data.
+  async function compress(file: File): Promise<Blob> {
+    if (!file.type.startsWith('image/')) return file;
+    try {
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+      c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
+      return await new Promise((res) => c.toBlob((b) => res(b || file), 'image/jpeg', 0.8));
+    } catch { return file; }
+  }
+
   document.querySelectorAll<HTMLFormElement>('form.quote-form').forEach((form) => {
+    const started = Date.now();
     const msg = form.querySelector<HTMLDivElement>('.form-msg')!;
     const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const svc = form.querySelector<HTMLSelectElement>('select[name=service]')!;
+    const cat = form.querySelector<HTMLInputElement>('input[name=category]')!;
+    const locked = form.querySelector<HTMLSelectElement>('[data-role=locked]');
+    const vuln = form.querySelector<HTMLSelectElement>('[data-role=vuln]');
+    const safety = form.querySelector<HTMLElement>('.safety-note');
+    const photos = form.querySelector<HTMLInputElement>('[data-role=photos]');
+    const photoStatus = form.querySelector<HTMLElement>('[data-role=photo-status]');
     let sending = false;
+    let started_tracked = false;
+
     const show = (ok: boolean, html: string) => { msg.className = 'form-msg ' + (ok ? 'ok' : 'bad'); msg.innerHTML = html; };
+    const fallbackButtons = (text: string) =>
+      `<br><a class="btn btn-call" href="${TEL}">Call ${PHONE}</a> <a class="btn btn-wa" href="${WA}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp us</a>`;
+
+    function applyConditions() {
+      const c = svc.selectedOptions[0]?.dataset.cat || '';
+      cat.value = c;
+      form.querySelectorAll<HTMLElement>('.cond[data-cats]').forEach((el) => {
+        const on = !!c && el.dataset.cats!.split(' ').includes(c);
+        el.hidden = !on;
+        el.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select').forEach((i) => (i.disabled = !on));
+      });
+      const showSafety = !!safety && ((locked && !locked.disabled && locked.value.startsWith('Yes')) || (vuln && !vuln.disabled && vuln.value.startsWith('Yes')));
+      if (safety) safety.hidden = !showSafety;
+    }
+    svc.addEventListener('change', applyConditions);
+    locked?.addEventListener('change', applyConditions);
+    vuln?.addEventListener('change', applyConditions);
+    applyConditions();
+
+    photos?.addEventListener('change', () => {
+      const n = photos.files?.length || 0;
+      if (photoStatus) photoStatus.textContent = n > 3 ? 'Only the first 3 photos will be sent.' : n ? `${n} photo${n > 1 ? 's' : ''} selected.` : '';
+    });
+
+    form.addEventListener('focusin', () => {
+      if (started_tracked) return; started_tracked = true;
+      (window as any).dataLayer?.push({ event: 'form_start', page_path: location.pathname, form_id: form.dataset.formId });
+    });
     form.addEventListener('input', (e) => {
       const el = e.target as HTMLInputElement;
-      if (el.getAttribute('aria-invalid') === 'true' && el.value.trim()) el.removeAttribute('aria-invalid');
+      if (el.getAttribute('aria-invalid') === 'true') el.removeAttribute('aria-invalid');
     });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (sending) return;
       let firstBad: HTMLElement | null = null;
-      form.querySelectorAll<HTMLInputElement>('input[required], select[required]').forEach((el) => {
-        el.value = el.value.trim();
-        let ok = el.checkValidity();
-        if (ok && el.dataset.check === 'phone') ok = /^[0-9+() -]{10,18}$/.test(el.value) && el.value.replace(/\D/g, '').length >= 10;
+      form.querySelectorAll<HTMLInputElement>('input[required], select[required], input[data-check]').forEach((el) => {
+        if (el.disabled) return;
+        if (el.type !== 'checkbox') el.value = el.value.trim();
+        let ok = el.type === 'checkbox' ? el.checked : el.checkValidity();
+        if (ok && el.dataset.check === 'phone') ok = /^[0-9+() -]{10,20}$/.test(el.value) && el.value.replace(/\D/g, '').length >= 10;
         if (ok && el.dataset.check === 'postcode') ok = /^[A-Za-z]{1,2}[0-9][A-Za-z0-9]? ?[0-9][A-Za-z]{2}$/.test(el.value);
-        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (ok && el.dataset.check === 'email') ok = !el.value || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value);
+        const target = el.type === 'checkbox' ? el.closest('label')! : el;
+        target.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (el.type === 'checkbox') el.closest('.field')!.querySelector<HTMLElement>('.err')!.style.display = ok ? 'none' : 'block';
         if (!ok && !firstBad) firstBad = el;
       });
       if (firstBad) { (firstBad as HTMLElement).focus(); show(false, 'Please check the highlighted fields.'); return; }
-      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-      if (data.website) return; // honeypot – silently drop bots
-      delete data.website;
-      data.postcode = (data.postcode || '').toUpperCase();
-      data.source_page = location.pathname;
-      if (form.dataset.town) data.town = form.dataset.town;
-      const summary = [
-        'New locksmith enquiry',
-        `Name: ${data.name}`, `Phone: ${data.phone}`, `Postcode: ${data.postcode}`, `Service: ${data.service}`,
-        data.urgency ? `Urgency: ${data.urgency}` : '', data.customer ? `Property: ${data.customer}` : '',
-        data.door ? `Door: ${data.door}` : '', data.details ? `Details: ${data.details}` : '', `Page: ${data.source_page}`,
-      ].filter(Boolean).join('\n');
-      const endpoint = form.dataset.endpoint;
-      sending = true; btn.disabled = true; btn.textContent = 'Sending…';
-      (window as any).dataLayer?.push({ event: 'form_submit_attempt', page_path: location.pathname, service: data.service });
-      if (endpoint) {
-        try {
-          const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-          if (!r.ok) throw new Error(String(r.status));
-          (window as any).dataLayer?.push({ event: 'form_submit_success', page_path: location.pathname, service: data.service });
-          form.reset();
-          show(true, `Thank you – your enquiry has been sent. If it is an emergency, please also call <a href="tel:${business.phoneE164}">${business.phoneDisplay}</a>.`);
-          btn.textContent = 'Sent';
-          return;
-        } catch {
-          show(false, `Sorry, the form could not be sent. Please call <a href="tel:${business.phoneE164}">${business.phoneDisplay}</a> or use WhatsApp.`);
-          sending = false; btn.disabled = false; btn.textContent = 'Send enquiry';
-          return;
+
+      const fd = new FormData(form);
+      if (fd.get('website')) return; // honeypot
+      fd.delete('photos');
+      const files = Array.from(photos?.files || []).slice(0, 3);
+      sending = true; btn.disabled = true; btn.textContent = files.length ? 'Preparing photos…' : 'Sending…';
+      for (const [i, file] of files.entries()) fd.append('photos', await compress(file), `photo-${i + 1}.jpg`);
+      btn.textContent = 'Sending…';
+      fd.set('postcode', String(fd.get('postcode') || '').toUpperCase());
+      fd.set('page_url', location.href.split('#')[0]);
+      fd.set('page_h1', document.querySelector('h1')?.textContent?.trim() || '');
+      fd.set('page_service', form.dataset.pageService || '');
+      fd.set('page_location', form.dataset.town || '');
+      fd.set('lead_channel', lead.channel || '');
+      fd.set('lead_landing_page', lead.landing || '');
+      fd.set('lead_params', lead.params || '');
+      fd.set('form_id', form.dataset.formId || '');
+      fd.set('_elapsed', String(Date.now() - started));
+
+      const summary = `Hello, I need: ${fd.get('service')} – postcode ${fd.get('postcode')}. Name: ${fd.get('name')}.`;
+      try {
+        const r = await fetch(form.dataset.endpoint!, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok || !data.success) {
+          if (r.status === 400 && Array.isArray(data.fields)) {
+            data.fields.forEach((n: string) => form.querySelector(`[name="${n}"]`)?.setAttribute('aria-invalid', 'true'));
+          }
+          throw new Error(data.error || String(r.status));
         }
+        (window as any).dataLayer?.push({ event: 'form_submit_success', page_path: location.pathname, service: fd.get('service'), category: fd.get('category'), urgency: fd.get('urgency') || '' });
+        form.reset(); applyConditions();
+        if (photoStatus) photoStatus.textContent = '';
+        show(true, `<strong>Thank you – your enquiry has been sent.</strong> ${data.confirmationSent ? 'We’ve emailed you a confirmation. ' : ''}If you’re locked out or it’s urgent, please also call us now:` + fallbackButtons(summary));
+        btn.textContent = 'Sent';
+        setTimeout(() => { btn.disabled = false; btn.textContent = 'Send another enquiry'; sending = false; }, 4000);
+      } catch (err) {
+        (window as any).dataLayer?.push({ event: 'form_submit_error', page_path: location.pathname });
+        show(false, `Sorry, your enquiry couldn’t be sent${err instanceof Error && err.message && !/^\d+$/.test(err.message) ? ` (${err.message})` : ''}. Please call or WhatsApp us instead:` + fallbackButtons(summary));
+        sending = false; btn.disabled = false; btn.textContent = 'Try again';
       }
-      // No form backend configured: hand the enquiry to WhatsApp (or email) pre-filled.
-      const wa = `https://wa.me/${WA}?text=${encodeURIComponent(summary)}`;
-      const mail = `mailto:${EMAIL}?subject=${encodeURIComponent('Locksmith enquiry – ' + data.postcode)}&body=${encodeURIComponent(summary)}`;
-      show(true, `Almost done – tap a button below to send your enquiry to us.<br><br><a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">Send via WhatsApp</a> <a class="btn btn-outline" href="${mail}">Send by email</a>`);
-      sending = false; btn.disabled = false; btn.textContent = 'Send enquiry';
     });
   });
 </script>
