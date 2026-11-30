@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { business, mailHref } from '../data/business';
+---
+<Base
+  title="Privacy Policy | Emergency 24 Hour Locksmiths"
+  description="How Emergency 24 Hour Locksmiths collects, uses and protects personal information under UK GDPR."
+  crumbs={[{ name: 'Privacy policy', url: '/privacy-policy/' }]}
+>
+  <Fragment slot="head"><h1>Privacy Policy</h1><p class="lead">Last updated 30 November 2026.</p></Fragment>
+  <section class="section">
+    <div class="container prose" style="max-width:820px">
+      <p class="note">Template prepared for review. The business owner should confirm the details below (in particular the data controller’s legal name and address) and have this policy checked before launch.</p>
+      <h2>Who we are</h2>
+      <p>{business.name} ("we", "us") is the data controller for personal information collected through {business.domain}. Contact: <a href={mailHref}>{business.email}</a>, {business.phoneDisplay}.</p>
+      <h2>What we collect</h2>
+      <p>When you contact us by phone, WhatsApp, email or our enquiry form, we collect the information you choose to give us – typically your name, phone number, postcode or address, and details of the work you need, plus any photos you send.</p>
+      <h2>Why we use it</h2>
+      <p>We use this information to respond to your enquiry, arrange and carry out the work, issue invoices and receipts, and keep records required by law. Our lawful bases are taking steps at your request before entering a contract, performing a contract, and complying with legal obligations (for example, tax records).</p>
+      <h2>Who we share it with</h2>
+      <p>We do not sell your information. If you contact us via WhatsApp or email, those messages are processed by the relevant provider (WhatsApp / Meta, or our email provider). If an online form service is used to deliver enquiries, it processes the data on our behalf.</p>
+      <h2>How long we keep it</h2>
+      <p>Enquiries that do not lead to work are deleted within 12 months. Records of completed work and invoices are kept for as long as required for tax and accounting purposes (normally six years).</p>
+      <h2>Your rights</h2>
+      <p>You have the right to access, correct or delete your personal information, to object to or restrict its use, and to data portability. Contact us to exercise these rights. You can also complain to the Information Commissioner’s Office (ico.org.uk).</p>
+      <h2>Cookies</h2>
+      <p>See our <a href="/cookie-policy/">cookie policy</a>.</p>
+    </div>
+  </section>
+</Base>

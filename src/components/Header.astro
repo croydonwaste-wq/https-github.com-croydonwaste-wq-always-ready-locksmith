@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { business, telHref } from '../data/business';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/services/', label: 'Services' },
+  { href: '/services/emergency-locksmith/', label: 'Emergency', opt: true },
+  { href: '/services/commercial-locksmith/', label: 'Commercial' },
+  { href: '/areas-covered/', label: 'Areas Covered' },
+  { href: '/guides/', label: 'Guides', opt: true },
+  { href: '/faq/', label: 'FAQs' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+<div class="topbar">
+  <div class="container">
+    <span class="tb-areas">{business.open24x7 ? "Open 24 hours, 7 days" : "Locksmiths"} · London, Surrey, Sussex &amp; Kent</span>
+    <a href={telHref} data-loc="topbar">Call {business.phoneDisplay}</a>
+  </div>
+</div>
+<header class="header">
+  <div class="container">
+    <Logo />
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} class={l.opt ? 'nav-optional' : undefined} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-call" href={telHref} data-loc="header"><Icon name="phone" size={20} /><span class="long">{business.phoneDisplay}</span><span class="visually-hidden">Call us</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><Icon name="menu" /></button>
+    </div>
+  </div>
+</header>
+<script is:inline>
+  (function () {
+    var b = document.querySelector('.menu-btn'), n = document.getElementById('site-nav');
+    if (!b || !n) return;
+    b.addEventListener('click', function () {
+      var open = n.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && n.classList.contains('open')) { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); }
+    });
+  })();
+</script>

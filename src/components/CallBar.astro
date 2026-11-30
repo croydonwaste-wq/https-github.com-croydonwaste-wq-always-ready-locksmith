@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import { telHref, waHref } from '../data/business';
+---
+<div class="callbar" role="region" aria-label="Quick contact">
+  <a class="btn btn-call" href={telHref} data-loc="callbar"><Icon name="phone" size={20} /> Call now</a>
+  <a class="btn btn-wa" href={waHref()} data-loc="callbar" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp</a>
+</div>

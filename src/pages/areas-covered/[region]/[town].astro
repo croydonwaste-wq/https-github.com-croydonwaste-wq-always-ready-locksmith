@@ -1,0 +1,87 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import QuoteForm from '../../../components/QuoteForm.astro';
+import FAQ from '../../../components/FAQ.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import HowItWorks from '../../../components/HowItWorks.astro';
+import { publishedTowns, getRegion, getTown, townUrl, type Town } from '../../../data/locations';
+import { publishedServices } from '../../../data/services';
+import { business, telHref, waHref } from '../../../data/business';
+import { serviceSchema, faqSchema } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return publishedTowns.map((t) => ({ params: { region: t.region, town: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Town };
+const region = getRegion(t.region);
+const url = `${business.url}${townUrl(t)}`;
+const nearby = t.nearby.map(getTown).filter((x): x is Town => !!x && x.published);
+const faqs = [
+  ...t.faqs,
+  { q: `Are you available 24 hours in ${t.name}?`, a: `Our phone line is open 24 hours a day, 7 days a week. Call ${business.phoneDisplay} with your ${t.name} postcode and we will tell you when a locksmith can attend.` },
+  { q: `How much does a locksmith cost in ${t.name}?`, a: 'It depends on the time, the lock type and whether a replacement is needed. Ask for the full price before any work starts – we will give it to you on the phone once we understand the job.' },
+];
+---
+<Base
+  title={t.title}
+  description={t.description}
+  crumbs={[{ name: 'Areas covered', url: '/areas-covered/' }, { name: region.name, url: `/areas-covered/${region.slug}/` }, { name: t.name, url: townUrl(t) }]}
+  schema={[serviceSchema(`Locksmith services in ${t.name}`, t.description, url, t.name), faqSchema(faqs)]}
+>
+  <Fragment slot="head">
+    <h1>Locksmith in {t.name}</h1>
+    <p class="lead">Emergency lockouts, lock changes, lock repairs and security upgrades in {t.name} and nearby areas ({t.postcodes.join(', ')}).</p>
+    <div class="btn-row">
+      <a class="btn btn-call" href={telHref} data-loc="page-head"><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+      <a class="btn btn-wa" href={waHref(`Hello, I need a locksmith in ${t.name}.`)} data-loc="page-head" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp</a>
+    </div>
+  </Fragment>
+
+  <section class="section">
+    <div class="container with-aside">
+      <div class="prose">
+        <h2>Local locksmith in {t.name}</h2>
+        <p class="answer">{t.intro}</p>
+
+        <h2>Homes and locks in {t.name}</h2>
+        <p>{t.propertyNotes}</p>
+
+        <h3>Things to consider in {t.name}</h3>
+        <ul>{t.considerations.map((c) => <li>{c}</li>)}</ul>
+
+        <h2>Our locksmith services in {t.name}</h2>
+        <ul class="ticks">
+          {publishedServices.map((s) => (
+            <li><Icon name="check" size={18} /><span><a href={`/services/${s.slug}/`}>{s.name}</a> – {s.summary}</span></li>
+          ))}
+        </ul>
+
+        <h2>Areas and postcodes we cover around {t.name}</h2>
+        <p>Including {t.areas.join(', ')}. Postcode districts: {t.postcodes.join(', ')}. If your street is not listed, call {business.phoneDisplay} to check.</p>
+      </div>
+      <aside><QuoteForm town={t.name} id="town-quote" heading={`Request a locksmith in ${t.name}`} /></aside>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container"><HowItWorks heading={`How our ${t.name} locksmith service works`} /></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <FAQ faqs={faqs} heading={`Locksmith ${t.name} FAQs`} />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2>Nearby areas we cover</h2>
+      <ul class="chips">
+        {nearby.map((n) => <li><a href={townUrl(n)}>Locksmith {n.name}</a></li>)}
+        <li><a href={`/areas-covered/${region.slug}/`}>All {region.name} areas</a></li>
+      </ul>
+    </div>
+  </section>
+  <CtaBand heading={`Need a locksmith in ${t.name}?`} text={`Call with your ${t.name} postcode, or send photos of the lock on WhatsApp.`} />
+</Base>

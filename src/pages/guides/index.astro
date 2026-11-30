@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { guides } from '../../data/guides';
+---
+<Base
+  title="Locksmith Guides & Home Security Advice"
+  description="Practical guides on lockouts, locksmith costs, anti-snap and BS3621 locks, changing locks after moving and avoiding rogue locksmiths."
+  crumbs={[{ name: 'Guides', url: '/guides/' }]}
+>
+  <Fragment slot="head">
+    <h1>Locksmith Guides</h1>
+    <p class="lead">Clear, practical advice to help you make good decisions about locks and home security.</p>
+  </Fragment>
+  <section class="section">
+    <div class="container grid grid-2">
+      {guides.map((g) => (
+        <article class="card">
+          <h2 class="h3" style="font-size:1.25rem"><a href={`/guides/${g.slug}/`} style="text-decoration:none">{g.title}</a></h2>
+          <p>{g.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,50 @@
+---
+import Logo from './Logo.astro';
+import { business, telHref, mailHref, waHref } from '../data/business';
+import { publishedServices } from '../data/services';
+import { regions, regionUrl } from '../data/locations';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <Logo light />
+        <p style="margin-top:14px">{business.description}</p>
+        <ul>
+          <li><a href={telHref} data-loc="footer">Tel: {business.phoneDisplay}</a></li>
+          <li><a href={waHref()} data-loc="footer" target="_blank" rel="noopener">WhatsApp: {business.phoneDisplay}</a></li>
+          <li><a href={mailHref} data-loc="footer">{business.email}</a></li>
+          {business.open24x7 && <li>Open 24 hours, 7 days a week</li>}
+        </ul>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>{publishedServices.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Areas covered</h2>
+        <ul>
+          {regions.map((r) => <li><a href={regionUrl(r)}>Locksmith {r.name}</a></li>)}
+          <li><a href="/areas-covered/">All areas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Information</h2>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/faq/">FAQs</a></li>
+          <li><a href="/contact/">Contact &amp; quotes</a></li>
+          <li><a href="/privacy-policy/">Privacy policy</a></li>
+          <li><a href="/cookie-policy/">Cookie policy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© {year} {business.name}. All rights reserved.</span>
+      <span>{business.domain}</span>
+    </div>
+  </div>
+</footer>

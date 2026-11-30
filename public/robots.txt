@@ -1,0 +1,9 @@
+# Emergency 24 Hour Locksmiths
+# All crawlers, including search and AI search retrieval crawlers
+# (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User),
+# may crawl the public site. Model-training crawler permissions have NOT been changed –
+# the owner can add rules for GPTBot, Google-Extended, ClaudeBot, CCBot etc. if they choose.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.emergency24hourlocksmiths.co.uk/sitemap-index.xml

@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CallBar from '../components/CallBar.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { business } from '../data/business';
+import { businessSchema, websiteSchema, webPageSchema, breadcrumbSchema } from '../lib/schema';
+
+interface Crumb { name: string; url: string }
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: Crumb[];          // excluding Home; url is a path
+  schema?: object[];
+  noindex?: boolean;
+  ogType?: string;
+  pageHead?: boolean;        // render dark page header with crumbs + slot "head"
+}
+const { title, description, crumbs = [], schema = [], noindex = false, ogType = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, business.url).href;
+const fullCrumbs = [{ name: 'Home', url: '/' }, ...crumbs];
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    businessSchema(),
+    websiteSchema(),
+    webPageSchema(canonical, title, description),
+    ...(crumbs.length ? [breadcrumbSchema(fullCrumbs.map((c) => ({ name: c.name, url: new URL(c.url, business.url).href })))] : []),
+    ...schema,
+  ],
+};
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+  <meta name="theme-color" content="#0c1b2e" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content={business.name} />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${business.url}/og-image.png`} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="format-detection" content="telephone=no" />
+  <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <Header />
+  <main id="main">
+    {crumbs.length > 0 && (
+      <div class="page-head">
+        <div class="container">
+          <Breadcrumbs items={fullCrumbs} />
+          <slot name="head" />
+        </div>
+      </div>
+    )}
+    <slot />
+  </main>
+  <Footer />
+  <CallBar />
+  <script is:inline>
+    // Lead-click tracking: pushes events to dataLayer for GA4/GTM once configured.
+    // No personal data is sent. Nothing is loaded until an analytics tag is added.
+    window.dataLayer = window.dataLayer || [];
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      var ev = h.indexOf('tel:') === 0 ? 'phone_click' : h.indexOf('https://wa.me/') === 0 ? 'whatsapp_click' : h.indexOf('mailto:') === 0 ? 'email_click' : null;
+      if (ev) window.dataLayer.push({ event: ev, page_path: location.pathname, link_location: a.dataset.loc || 'body' });
+    });
+  </script>
+</body>
+</html>

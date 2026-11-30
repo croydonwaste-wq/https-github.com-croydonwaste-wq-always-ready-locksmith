@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import { business, telHref, mailHref } from '../data/business';
+import { regions, regionUrl } from '../data/locations';
+---
+<Base
+  title="About Us | Emergency 24 Hour Locksmiths"
+  description="About Emergency 24 Hour Locksmiths – a mobile locksmith service for homes, landlords and businesses across London, Surrey, Sussex and Kent."
+  crumbs={[{ name: 'About us', url: '/about/' }]}
+>
+  <Fragment slot="head">
+    <h1>About Emergency 24 Hour Locksmiths</h1>
+    <p class="lead">A mobile locksmith service for London, Surrey, Sussex and Kent.</p>
+  </Fragment>
+  <section class="section">
+    <div class="container prose" style="max-width:820px">
+      <h2>Who we are</h2>
+      <p>{business.description}</p>
+      <p>We are a mobile service: locksmiths come to you, at home or at your business premises. Our phone line is open 24 hours a day, seven days a week, so you can reach us whenever a lock problem happens.</p>
+      <!-- OWNER TO COMPLETE: years trading, team/owner introduction, qualifications, MLA or other memberships, insurance – only add details that can be verified. -->
+
+      <h2>How we work</h2>
+      <ul>
+        <li><strong>Clear pricing</strong> – we encourage you to agree the full price for the job before any work starts.</li>
+        <li><strong>Non-destructive first</strong> – where the lock allows it, entry is attempted without damage before drilling or replacing.</li>
+        <li><strong>Honest advice</strong> – if a repair is possible, we will tell you rather than replacing a lock unnecessarily.</li>
+        <li><strong>Proof of entitlement</strong> – for lockouts, we may ask for reasonable evidence that you are entitled to enter the property.</li>
+      </ul>
+
+      <h2>Where we work</h2>
+      <p>London is our primary area. We also cover <a href={regionUrl('surrey')}>Surrey</a>, <a href={regionUrl('sussex')}>Sussex</a> and <a href={regionUrl('kent')}>Kent</a>. See <a href="/areas-covered/">all areas covered</a>.</p>
+
+      <h2>Contact</h2>
+      <p>Phone and WhatsApp: <a href={telHref}>{business.phoneDisplay}</a><br />Email: <a href={mailHref}>{business.email}</a></p>
+    </div>
+  </section>
+  <section class="section alt"><div class="container"><HowItWorks /></div></section>
+  <CtaBand />
+</Base>

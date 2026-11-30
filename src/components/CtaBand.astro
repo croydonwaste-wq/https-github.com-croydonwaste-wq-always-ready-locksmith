@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { business, telHref, waHref } from '../data/business';
+interface Props { heading?: string; text?: string }
+const { heading = 'Need a locksmith now?', text = 'Call us with your postcode and the problem, or send details on WhatsApp.' } = Astro.props;
+---
+<section class="cta-band">
+  <div class="container">
+    <div>
+      <h2>{heading}</h2>
+      <p style="margin:0">{text}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-dark" href={telHref} data-loc="cta-band"><Icon name="phone" size={20} /> {business.phoneDisplay}</a>
+      <a class="btn btn-wa" href={waHref()} data-loc="cta-band" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp us</a>
+    </div>
+  </div>
+</section>

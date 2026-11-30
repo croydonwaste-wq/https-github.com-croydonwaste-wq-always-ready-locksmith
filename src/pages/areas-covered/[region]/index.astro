@@ -1,0 +1,58 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import QuoteForm from '../../../components/QuoteForm.astro';
+import ServiceCards from '../../../components/ServiceCards.astro';
+import FAQ from '../../../components/FAQ.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { regions, townsInRegion, townUrl, type Region } from '../../../data/locations';
+import { business, telHref } from '../../../data/business';
+import { serviceSchema, faqSchema } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return regions.map((r) => ({ params: { region: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: Region };
+const towns = townsInRegion(r.slug);
+const url = `${business.url}/areas-covered/${r.slug}/`;
+---
+<Base
+  title={r.title}
+  description={r.description}
+  crumbs={[{ name: 'Areas covered', url: '/areas-covered/' }, { name: r.name, url: `/areas-covered/${r.slug}/` }]}
+  schema={[serviceSchema(`Locksmith services in ${r.name}`, r.description, url, r.name), faqSchema(r.faqs)]}
+>
+  <Fragment slot="head">
+    <h1>{r.h1}</h1>
+    <p class="lead">{r.intro[0]}</p>
+    <a class="btn btn-call" href={telHref} data-loc="page-head"><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+  </Fragment>
+
+  <section class="section">
+    <div class="container with-aside">
+      <div class="prose">
+        <h2>Local locksmiths across {r.name}</h2>
+        <p>{r.intro[1]}</p>
+        <h3>Our main {r.name} areas</h3>
+        <ul class="chips">{towns.map((t) => <li><a href={townUrl(t)}>Locksmith {t.name}</a></li>)}</ul>
+        <h3>Property and locks in {r.name}</h3>
+        <p>{r.propertyNotes}</p>
+        <h3>Other areas</h3>
+        <p>We also receive calls from areas such as {r.otherAreas.join(', ')}. Please call to confirm availability for your postcode.</p>
+      </div>
+      <aside><QuoteForm id="region-quote" /></aside>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2>Locksmith services in {r.name}</h2>
+      <ServiceCards />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container"><FAQ faqs={r.faqs} heading={`Locksmith ${r.name} FAQs`} /></div>
+  </section>
+  <CtaBand heading={`Need a locksmith in ${r.name}?`} />
+</Base>

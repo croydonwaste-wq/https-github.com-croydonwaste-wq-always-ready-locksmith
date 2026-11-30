@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { business } from '../data/business';
+---
+<Base
+  title="Website Terms | Emergency 24 Hour Locksmiths"
+  description="Terms of use for the Emergency 24 Hour Locksmiths website."
+  crumbs={[{ name: 'Terms', url: '/terms/' }]}
+>
+  <Fragment slot="head"><h1>Website Terms of Use</h1><p class="lead">Last updated 30 November 2026.</p></Fragment>
+  <section class="section">
+    <div class="container prose" style="max-width:820px">
+      <p class="note">Template prepared for review. Terms for carrying out work (pricing, payment, cancellation and consumer rights) should be confirmed by the business owner and reviewed by a legal professional before publication.</p>
+      <h2>About this website</h2>
+      <p>This website is operated by {business.name}. The information on it is general guidance about locksmith services and home security and is not a substitute for an inspection of your specific door and lock.</p>
+      <h2>Quotes and prices</h2>
+      <p>No prices are published on this website. The price for any work is the price agreed with you before the work starts.</p>
+      <h2>Your consumer rights</h2>
+      <p>Nothing in these terms affects your statutory rights under the Consumer Rights Act 2015 and related legislation.</p>
+      <h2>External links</h2>
+      <p>We are not responsible for the content of external websites linked from this site.</p>
+    </div>
+  </section>
+</Base>

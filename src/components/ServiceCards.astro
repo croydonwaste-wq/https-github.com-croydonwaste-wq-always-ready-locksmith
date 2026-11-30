@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { publishedServices, type Service } from '../data/services';
+interface Props { items?: Service[]; townName?: string }
+const { items = publishedServices, townName } = Astro.props;
+---
+<div class="grid grid-3">
+  {items.map((s) => (
+    <article class="card">
+      <div class="icon"><Icon name={s.icon} /></div>
+      <h3><a href={`/services/${s.slug}/`}>{s.name}{townName ? ` in ${townName}` : ''}</a></h3>
+      <p>{s.summary}</p>
+      <span class="more" aria-hidden="true">Find out more <Icon name="arrow" size={18} /></span>
+    </article>
+  ))}
+</div>

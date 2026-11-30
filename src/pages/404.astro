@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { business, telHref } from '../data/business';
+---
+<Base title="Page Not Found | Emergency 24 Hour Locksmiths" description="The page you were looking for could not be found." noindex>
+  <section class="section">
+    <div class="container" style="max-width:720px">
+      <h1>Page not found</h1>
+      <p>Sorry, that page does not exist. If you need a locksmith, call <a href={telHref}>{business.phoneDisplay}</a>.</p>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services/">Locksmith services</a></li>
+        <li><a href="/areas-covered/">Areas covered</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

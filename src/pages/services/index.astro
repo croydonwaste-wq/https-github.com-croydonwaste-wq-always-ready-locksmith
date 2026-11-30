@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import { publishedServices } from '../../data/services';
+---
+<Base
+  title="Locksmith Services | Emergency 24 Hour Locksmiths"
+  description="Emergency lockouts, lock changes, lock repairs, uPVC door locks, anti-snap upgrades, burglary repairs and commercial locksmith services across London and the South East."
+  crumbs={[{ name: 'Services', url: '/services/' }]}
+>
+  <Fragment slot="head">
+    <h1>Locksmith Services</h1>
+    <p class="lead">Domestic, landlord and commercial locksmith services across London, Surrey, Sussex and Kent.</p>
+  </Fragment>
+  <section class="section">
+    <div class="container">
+      <ServiceCards />
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container with-aside">
+      <div>
+        <h2>Which service do I need?</h2>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead><tr><th scope="col">Your problem</th><th scope="col">Service</th></tr></thead>
+            <tbody>
+              <tr><td>Locked out, keys lost or stolen, key snapped</td><td><a href="/services/emergency-locksmith/">Emergency locksmith</a></td></tr>
+              <tr><td>Moved house, tenant left, want new keys</td><td><a href="/services/lock-change/">Lock change</a></td></tr>
+              <tr><td>uPVC or composite door won’t lock, handle floppy</td><td><a href="/services/upvc-door-locks/">uPVC door lock repairs</a></td></tr>
+              <tr><td>Key stiff, latch sticking, broken key in lock</td><td><a href="/services/lock-repair/">Lock repair</a></td></tr>
+              <tr><td>Want anti-snap or British Standard locks</td><td><a href="/services/lock-upgrades/">Lock upgrades</a></td></tr>
+              <tr><td>Had a break-in or attempted break-in</td><td><a href="/services/burglary-repairs/">Burglary repairs</a></td></tr>
+              <tr><td>Shop, office or managed building</td><td><a href="/services/commercial-locksmith/">Commercial locksmith</a></td></tr>
+              <tr><td>Rental property between tenancies</td><td><a href="/services/landlord-locksmith/">Landlord locksmith</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:16px">Not sure? Call us and describe the problem – we will tell you what is likely to be needed.</p>
+        <h2>Services offered</h2>
+        <ul>{publishedServices.map((s) => <li><strong>{s.name}</strong> – {s.summary}</li>)}</ul>
+      </div>
+      <aside><QuoteForm id="services-quote" /></aside>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

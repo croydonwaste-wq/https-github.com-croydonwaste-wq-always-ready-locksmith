@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { regions, townsInRegion, townUrl, regionUrl } from '../../data/locations';
+import { business } from '../../data/business';
+---
+<Base
+  title="Areas Covered | Locksmiths in London, Surrey, Sussex & Kent"
+  description="Emergency 24 Hour Locksmiths covers London, Surrey, Sussex and Kent. Find your local area page or call 020 8798 2063 with your postcode to check."
+  crumbs={[{ name: 'Areas covered', url: '/areas-covered/' }]}
+>
+  <Fragment slot="head">
+    <h1>Areas We Cover</h1>
+    <p class="lead">London is our primary area, and we also cover Surrey, Sussex and Kent. If your area is not listed, call {business.phoneDisplay} with your postcode.</p>
+  </Fragment>
+  <section class="section">
+    <div class="container grid grid-2">
+      {regions.map((r) => (
+        <div class="card" style="position:static">
+          <h2><a href={regionUrl(r)}>Locksmith {r.name}</a></h2>
+          <p>{r.intro[0]}</p>
+          <ul class="chips">{townsInRegion(r.slug).map((t) => <li><a href={townUrl(t)}>{t.name}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+  <CtaBand heading="Not sure if we cover you?" text="Call with your postcode and we will tell you straight away." />
+</Base>

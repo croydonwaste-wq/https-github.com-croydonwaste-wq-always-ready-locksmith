@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import FAQ from '../components/FAQ.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { business, telHref, waHref } from '../data/business';
+import { regions, townsInRegion, townUrl, regionUrl } from '../data/locations';
+import { guides } from '../data/guides';
+import { faqSchema } from '../lib/schema';
+
+const faqs = [
+  { q: 'Are you open 24 hours?', a: 'Yes. Emergency 24 Hour Locksmiths takes emergency calls at any time of day or night, seven days a week, on 020 8798 2063.' },
+  { q: 'Which areas do you cover?', a: 'London is our primary area, and we also cover Surrey, Sussex and Kent. See our areas covered page, or call with your postcode to check.' },
+  { q: 'What locksmith services do you provide?', a: 'Emergency lockouts, lock changes, lock repairs, uPVC door lock repairs, anti-snap and British Standard lock upgrades, burglary repairs, and locksmith services for landlords and businesses.' },
+  { q: 'How much will it cost?', a: 'The price depends on the time, location, lock type and whether a new lock is needed. Ask for the full price – including call-out, labour and parts – before work starts.' },
+  { q: 'Can I send photos of my lock?', a: 'Yes. Send photos of the door, lock and key on WhatsApp to 020 8798 2063 – it helps identify the lock and the right parts.' },
+  { q: 'Do you work for businesses and landlords?', a: 'Yes. We help shops, offices, managing agents, landlords and letting agents as well as homeowners and tenants.' },
+];
+---
+<Base
+  title="Emergency 24 Hour Locksmiths | London, Surrey, Sussex & Kent"
+  description="24 hour emergency locksmiths across London, Surrey, Sussex and Kent. Lockouts, lock changes, uPVC door lock repairs and burglary repairs. Call 020 8798 2063."
+  schema={[faqSchema(faqs)]}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>24 Hour Emergency Locksmiths in London, Surrey, Sussex &amp; Kent</h1>
+        <p class="lead">Locked out, lost your keys, or a lock that won’t work? Emergency 24 Hour Locksmiths helps homeowners, tenants, landlords and businesses get back in and get secure – day or night.</p>
+        <ul class="hero-points">
+          <li><Icon name="check" size={20} /> Open 24 hours, 7 days a week</li>
+          <li><Icon name="check" size={20} /> Lockouts, lock changes, uPVC lock repairs &amp; burglary repairs</li>
+          <li><Icon name="check" size={20} /> Homes, rental properties and business premises</li>
+          <li><Icon name="check" size={20} /> Ask for your full price before any work starts</li>
+        </ul>
+        <a class="phone-big" href={telHref} data-loc="hero"><Icon name="phone" size={30} /> {business.phoneDisplay}</a>
+        <div class="btn-row" style="margin-top:18px">
+          <a class="btn btn-call" href={telHref} data-loc="hero">Call now</a>
+          <a class="btn btn-wa" href={waHref()} data-loc="hero" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp</a>
+        </div>
+      </div>
+      <QuoteForm compact heading="Request a callback" id="hero-quote" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Locksmith services</h2>
+      <p class="lead">From emergency lockouts to planned security upgrades, choose the service you need – or call and we will help you work out what is wrong.</p>
+      <ServiceCards />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container grid grid-2" style="align-items:center">
+      <div>
+        <h2>About Emergency 24 Hour Locksmiths</h2>
+        <p>Emergency 24 Hour Locksmiths is a mobile locksmith service. London is our primary area, and we also cover Surrey, Sussex and Kent. We take calls around the clock because lock problems rarely happen at a convenient time – a key snaps on the way out in the morning, a uPVC door refuses to lock at night, or keys go missing on a weekend.</p>
+        <p>Our approach is straightforward: understand the problem, agree the price before starting, use non-destructive methods where the lock allows, and leave the door secure.</p>
+        <a href="/about/">More about us</a>
+      </div>
+      <div class="grid grid-2">
+        <div class="card"><div class="icon"><Icon name="home" /></div><h3>Homes &amp; tenants</h3><p>Lockouts, lock changes after moving, uPVC door repairs and security upgrades.</p></div>
+        <div class="card"><div class="icon"><Icon name="clipboard" /></div><h3><a href="/services/landlord-locksmith/">Landlords</a></h3><p>Lock changes between tenancies and tenant lockouts.</p></div>
+        <div class="card"><div class="icon"><Icon name="building" /></div><h3><a href="/services/commercial-locksmith/">Businesses</a></h3><p>Shops, offices and managed buildings, including out of hours.</p></div>
+        <div class="card"><div class="icon"><Icon name="shield" /></div><h3><a href="/services/burglary-repairs/">After a break-in</a></h3><p>Replacing damaged locks and making doors secure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container"><HowItWorks /></div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2>Why choose us</h2>
+      <div class="grid grid-3">
+        <div class="card"><div class="icon"><Icon name="clock" /></div><h3>Available 24/7</h3><p>One number, day or night, including weekends and bank holidays.</p></div>
+        <div class="card"><div class="icon"><Icon name="info" /></div><h3>Price agreed first</h3><p>We encourage every customer to agree the full price before work begins – and we will give it to you.</p></div>
+        <div class="card"><div class="icon"><Icon name="key" /></div><h3>Non-destructive first</h3><p>Where the lock allows, entry is attempted without damage before drilling or replacing.</p></div>
+        <div class="card"><div class="icon"><Icon name="whatsapp" /></div><h3>Send photos on WhatsApp</h3><p>Photos of your door and lock help us understand the job before we arrive.</p></div>
+        <div class="card"><div class="icon"><Icon name="door" /></div><h3>All common door types</h3><p>uPVC, composite, timber and aluminium doors and their locks.</p></div>
+        <div class="card"><div class="icon"><Icon name="pin" /></div><h3>London &amp; the South East</h3><p>London, Surrey, Sussex and Kent – call with your postcode to check.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Areas we cover</h2>
+      <p class="lead">London is our primary area, with coverage across Surrey, Sussex and Kent. Select your area for local information.</p>
+      <div class="grid grid-4">
+        {regions.map((r) => (
+          <div>
+            <h3><a href={regionUrl(r)}>Locksmith {r.name}</a></h3>
+            <ul class="chips">{townsInRegion(r.slug).map((t) => <li><a href={townUrl(t)}>{t.name}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2>How much does a locksmith cost?</h2>
+      <p>Locksmith prices depend on the time of day, travel distance, the type of lock and whether a replacement is needed. We do not advertise a headline “from” price, because it rarely reflects the real cost of a job. Instead, call us, describe the problem, and ask for the full price before work begins.</p>
+      <p><a href="/guides/locksmith-cost/">Read our guide to what affects locksmith costs</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container with-aside">
+      <div>
+        <FAQ faqs={faqs} />
+        <h2 style="margin-top:40px">Helpful guides</h2>
+        <ul>{guides.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul>
+      </div>
+      <aside><QuoteForm id="home-quote" /></aside>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import FAQ from '../../components/FAQ.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import { publishedServices, getService, type Service } from '../../data/services';
+import { regions, townsInRegion, townUrl, regionUrl } from '../../data/locations';
+import { getGuide } from '../../data/guides';
+import { business, telHref, waHref } from '../../data/business';
+import { serviceSchema, faqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return publishedServices.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const url = `${business.url}/services/${s.slug}/`;
+const related = s.related.map(getService).filter((x): x is Service => !!x && x.published);
+const guide = s.guide ? getGuide(s.guide) : undefined;
+const lower = s.name.replace(/\b([A-Z])([a-z])/g, (_m, a, b) => a.toLowerCase() + b);
+---
+<Base
+  title={s.title}
+  description={s.description}
+  crumbs={[{ name: 'Services', url: '/services/' }, { name: s.name, url: `/services/${s.slug}/` }]}
+  schema={[serviceSchema(s.name, s.description, url), faqSchema(s.faqs)]}
+>
+  <Fragment slot="head">
+    <h1>{s.h1}</h1>
+    <p class="lead">{s.summary} Covering London, Surrey, Sussex and Kent.</p>
+    <div class="btn-row">
+      <a class="btn btn-call" href={telHref} data-loc="page-head"><Icon name="phone" size={20} /> Call {business.phoneDisplay}</a>
+      <a class="btn btn-wa" href={waHref(`Hello, I need help with: ${s.name}`)} data-loc="page-head" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp</a>
+    </div>
+  </Fragment>
+
+  <section class="section">
+    <div class="container with-aside">
+      <div class="prose">
+        <h2>{s.name}: what it is</h2>
+        {s.intro.map((p, i) => i === 0 ? <p class="answer">{p}</p> : <p>{p}</p>)}
+
+        <h2>What our {lower} service includes</h2>
+        <ul class="ticks">{s.includes.map((i) => <li><Icon name="check" size={18} />{i}</li>)}</ul>
+
+        <h2>When to call us about {lower}</h2>
+        <ul>{s.whenNeeded.map((w) => <li>{w}</li>)}</ul>
+
+        <h2>Homes, landlords and businesses</h2>
+        <p>{s.domesticCommercial}</p>
+
+        <h2>What affects the cost of {lower}?</h2>
+        <p>We do not publish fixed prices because the cost depends on the job. The main factors are:</p>
+        <ul>{s.costFactors.map((c) => <li>{c}</li>)}</ul>
+        <p>Call {business.phoneDisplay} with details and ask for the full price before any work starts. <a href="/guides/locksmith-cost/">More on locksmith costs</a>.</p>
+
+        {s.limitations && (<><h3>Good to know</h3><p class="note">{s.limitations}</p></>)}
+      </div>
+      <aside><QuoteForm service={s.slug} id="svc-quote" /></aside>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container"><HowItWorks heading={`How our ${lower} service works`} /></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>{s.name} – areas we cover</h2>
+      <p>Our {lower} service is available across our coverage areas. Choose your area:</p>
+      <div class="grid grid-4">
+        {regions.map((r) => (
+          <div>
+            <h3><a href={regionUrl(r)}>{r.name}</a></h3>
+            <ul class="chips">{townsInRegion(r.slug).map((t) => <li><a href={townUrl(t)}>{t.name}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <FAQ faqs={s.faqs} heading={`${s.name} FAQs`} />
+      {guide && <p style="margin-top:20px">Further reading: <a href={`/guides/${guide.slug}/`}>{guide.title}</a></p>}
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2>Related services</h2>
+        <ServiceCards items={related} />
+      </div>
+    </section>
+  )}
+  <CtaBand heading={`Need help with ${lower}?`} />
+</Base>

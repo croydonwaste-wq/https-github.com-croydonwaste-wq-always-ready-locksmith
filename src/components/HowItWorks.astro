@@ -1,0 +1,13 @@
+---
+interface Props { heading?: string }
+const { heading = 'How it works' } = Astro.props;
+---
+<section aria-labelledby="how">
+  <h2 id="how">{heading}</h2>
+  <ol class="steps">
+    <li><strong>Call or message us</strong>Tell us your postcode, the type of door and what has happened. Photos on WhatsApp help.</li>
+    <li><strong>Agree the price</strong>Ask for the full price – call-out, labour and any parts – before any work starts.</li>
+    <li><strong>A locksmith attends</strong>The locksmith checks the lock, explains the options and tries non-destructive methods first where possible.</li>
+    <li><strong>Door made secure</strong>The job is completed, the door is tested and you receive a receipt.</li>
+  </ol>
+</section>
