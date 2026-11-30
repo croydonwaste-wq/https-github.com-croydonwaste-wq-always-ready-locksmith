@@ -11,8 +11,8 @@
 export const business = {
   name: 'Emergency 24 Hour Locksmiths',
   legalName: '', // TODO: confirm registered company name / sole trader name
-  domain: 'www.emergency24hourlocksmiths.co.uk',
-  url: 'https://www.emergency24hourlocksmiths.co.uk',
+  domain: 'emergency24hourlocksmiths.co.uk',
+  url: 'https://emergency24hourlocksmiths.co.uk', // primary host (www 301-redirects here)
   phoneDisplay: '020 8798 2063',
   phoneE164: '+442087982063',
   whatsappNumber: '442087982063', // wa.me format; WhatsApp Business must be active on this landline

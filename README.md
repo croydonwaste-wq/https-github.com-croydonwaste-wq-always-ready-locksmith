@@ -1,6 +1,6 @@
 # Emergency 24 Hour Locksmiths – website
 
-Static, SEO-focused website for **www.emergency24hourlocksmiths.co.uk**, built with [Astro](https://astro.build).
+Static, SEO-focused website for **https://emergency24hourlocksmiths.co.uk** (bare domain is primary; www 301-redirects to it). Styled to match the original Lovable design, built with [Astro](https://astro.build).
 
 ## Commands
 
@@ -30,7 +30,7 @@ Set `PUBLIC_FORM_ENDPOINT` (see `.env.example`) to a form backend that accepts J
 
 ## Deployment
 
-Any static host will work. Use `npm run build` as the build command and `dist` as the output folder. Then:
+Any static host will work. `netlify.toml` is ready for Netlify. For Cloudflare Pages, use build command `npm run build` and output folder `dist`, then add a redirect rule from www to the bare domain. Remove the domain from the Lovable project before moving DNS.
 
 - Force HTTPS.
 - Redirect the apex domain to `www`.

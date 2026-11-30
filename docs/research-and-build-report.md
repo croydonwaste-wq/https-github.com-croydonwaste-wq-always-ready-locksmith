@@ -1,5 +1,7 @@
 # Emergency 24 Hour Locksmiths: research, SEO architecture and build report
 
+> This is the original build report. The follow-up audit and implementation (rebrand to the Lovable design, bare-domain canonical, extra registers) are in `seo-implementation-report.md`.
+
 Prepared on 30 November 2026. The site is built and tested but **not yet deployed**. It has no production URL until the owner chooses hosting and points the domain at it.
 
 ---
@@ -9,7 +11,7 @@ Prepared on 30 November 2026. The site is built and tested but **not yet deploye
 | Item | Value | Status |
 |---|---|---|
 | Trading name | Emergency 24 Hour Locksmiths | Confirmed (supplied) |
-| Domain | www.emergency24hourlocksmiths.co.uk | Confirmed (supplied) |
+| Domain | emergency24hourlocksmiths.co.uk (bare domain is primary; www redirects to it) | Confirmed (supplied). The primary host was changed from www to the bare domain on 30 Nov 2026 at the owner's choice |
 | Industry | Locksmiths (mobile) | Confirmed |
 | Telephone | 020 8798 2063 (tel:+442087982063) | Confirmed. Number normalised from "0208 798 2063" |
 | WhatsApp | wa.me/442087982063 | **Requires verification**: this is a landline. WhatsApp Business must be registered on it or the links will fail |
@@ -231,7 +233,7 @@ The four deliverable files in `docs/` are generated from the built HTML on every
 5. Choose hosting and deploy:
    - build command `npm run build`, output folder `dist/`;
    - point the domain;
-   - force HTTPS and 301 redirect `emergency24hourlocksmiths.co.uk` → `https://www.emergency24hourlocksmiths.co.uk/`;
+   - force HTTPS and 301 redirect `www.emergency24hourlocksmiths.co.uk` → `https://emergency24hourlocksmiths.co.uk/` (see `netlify.toml`);
    - make sure the host keeps trailing slashes and serves `404.html`.
 6. Production deployment needs the owner's authorisation. Nothing has been deployed.
 
@@ -247,7 +249,7 @@ The four deliverable files in `docs/` are generated from the built HTML on every
 
 ### Google Search Console steps
 1. Add a **Domain property** for `emergency24hourlocksmiths.co.uk` and verify it with the DNS TXT record at the domain registrar.
-2. Go to Sitemaps and submit `https://www.emergency24hourlocksmiths.co.uk/sitemap-index.xml`.
+2. Go to Sitemaps and submit `https://emergency24hourlocksmiths.co.uk/sitemap-index.xml`.
 3. Use URL Inspection on each URL in `priority-indexing-urls.txt`. Start with the homepage, emergency, lock change, uPVC and London/Croydon/Bromley, then "Request indexing" (there is a daily quota, so spread it over several days).
 4. Check Pages (indexing) weekly. Investigate "Crawled – currently not indexed" and "Duplicate without user-selected canonical".
 5. Do **not** use the Indexing API. It is only for job postings and livestreams. Indexing is not instant or guaranteed.

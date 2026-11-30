@@ -1,7 +1,7 @@
 // Automated SEO + link QA over dist/. Exits non-zero on failures.
 import fs from 'node:fs';
 import path from 'node:path';
-const SITE = 'https://www.emergency24hourlocksmiths.co.uk';
+const SITE = 'https://emergency24hourlocksmiths.co.uk';
 const files = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })('dist');
 const fails = [], warns = [];

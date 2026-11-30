@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 const LASTMOD = new Date('2026-11-30');
 
 export default defineConfig({
-  site: 'https://www.emergency24hourlocksmiths.co.uk',
+  site: 'https://emergency24hourlocksmiths.co.uk',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'always' },
   compressHTML: true,
