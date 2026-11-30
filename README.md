@@ -33,12 +33,13 @@ Set `PUBLIC_FORM_ENDPOINT` (see `.env.example`) to a form backend that accepts J
 Any static host will work. `netlify.toml` is ready for Netlify. For Cloudflare Pages, use build command `npm run build` and output folder `dist`, then add a redirect rule from www to the bare domain. Remove the domain from the Lovable project before moving DNS.
 
 - Force HTTPS.
-- Redirect the apex domain to `www`.
+- Redirect `www` to the bare domain.
 - Keep the trailing slash on URLs.
 
 ## Docs
 
-- `docs/research-and-build-report.md`: the research, architecture, testing, launch checklist and roadmap.
+- `docs/seo-implementation-report.md`: the audit and implementation report (start here).
+- `docs/research-and-build-report.md`: the original research, architecture, testing, launch checklist and roadmap.
 - `docs/complete-indexable-urls.txt` and `docs/priority-indexing-urls.txt`: the URL lists.
 - `docs/seo-metadata-register.csv`: page metadata.
 - `docs/service-location-matrix.csv`: service × location coverage.
